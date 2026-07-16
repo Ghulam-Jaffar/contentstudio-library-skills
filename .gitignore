@@ -1,0 +1,27 @@
+# --- Secrets & credentials — NEVER commit ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+# ContentStudio CLI stores auth in ~/.config, but guard any stray local copies
+config.json
+.contentstudio/
+**/contentstudio/config.json
+
+# --- Node (only if a skill ever ships helper scripts) ---
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# --- Working scratch: media pulled/converted during skill runs ---
+tmp/
+work/
+.cache/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
