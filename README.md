@@ -58,13 +58,12 @@ Then just describe the task — Claude Code matches it to the skill's `descripti
 
 | Skill | What it does | Status |
 |-------|--------------|--------|
-| _(none yet — we build these on demand)_ | | |
+| [`cs-publish`](.claude/skills/cs-publish/) | Turn a Drive folder or one long video into a batch of platform-tailored posts, staged as **drafts routed for approval**. Long videos are chopped into standalone clips (transcribe → cut on pauses → per-platform captions → ffmpeg reframe → upload → approval queue). Never auto-publishes. | ✅ built |
 
 ### Candidate skills (buildable against the CLI today)
 
-These map cleanly to ContentStudio's command surface — good first workflows to request:
+These map cleanly to ContentStudio's command surface — good next workflows to request:
 
-- **`cs-publish`** — multi-platform publish/schedule (upload media, draft platform-tailored copy, dry-run preview, approval gate, verify). The flagship skill.
 - **`cs-content-calendar`** — list/inspect scheduled & draft posts by date/status; spot gaps.
 - **`cs-approval-flow`** — walk pending posts, approve/reject with comments, leave internal notes.
 - **`cs-comment-responder`** — pull comments on a post and draft/post replies.

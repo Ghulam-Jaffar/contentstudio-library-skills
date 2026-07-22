@@ -1,0 +1,65 @@
+{
+  "_help": "Author-once batch for cs-publish. One entry in 'items' per clip (long-video atomization) or per asset (folder of shorts); each item lists the platforms to post it to. EVERYTHING here becomes a DRAFT routed for approval — nothing publishes live. Keys prefixed with _ are inline docs, strip them before use.",
+
+  "workspace_id": "<REQUIRED — confirm the active workspace before any mutation>",
+
+  "source": {
+    "_help": "Where the raw material came from. type ∈ drive-folder | drive-file | url | local | long-video",
+    "type": "long-video",
+    "ref": "https://drive.google.com/file/d/XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/view"
+  },
+
+  "defaults": {
+    "_help": "Applied to every post unless a post overrides it.",
+    "publish_type": "draft",
+    "_publish_type_help": "draft | scheduled | queued | content_category. Keep 'draft' (or 'scheduled' + a schedule) — always approver-gated, never live-unreviewed.",
+    "schedule": null,
+    "_schedule_help": "null = leave as draft. Else 'YYYY-MM-DD HH:MM:SS' (a time the USER gave — never inferred/'best time').",
+    "approvers": ["<user_id>"],
+    "_approvers_help": "USER ids from `team:list --json` raw fields (NOT the display id). The post creator cannot be an approver.",
+    "approve_option": "anyone",
+    "_approve_option_help": "anyone | everyone",
+    "approval_notes": "",
+    "campaign_id": null,
+    "labels": [],
+    "_labels_help": "Up to 20 label ids from `labels:list`.",
+    "emoji": false,
+    "_emoji_help": "Per-brand toggle; default off (esp. B2B/LinkedIn)."
+  },
+
+  "items": [
+    {
+      "id": "clip-01",
+      "_atomization_help": "in/out are transcript-snapped timecodes (long-video only). why = one-line pick rationale shown at the approval gate so the human can veto/nudge.",
+      "in": "00:01:12.400",
+      "out": "00:01:48.900",
+      "why": "Self-contained story that opens on a hook and lands a surprising claim; complete thought, ~36s.",
+      "media_file": "./media/clip-01.mp4",
+      "posts": {
+        "instagram": {
+          "post_type": "reel",
+          "caption": "<hook in first ~125 chars → value/story with line breaks → CTA>",
+          "hashtags": ["#topic", "#niche", "#niche2"],
+          "first_comment": "<extra hashtags / CTA>"
+        },
+        "tiktok": {
+          "post_type": "video",
+          "caption": "<keyword-first hook, 50-150 (feed) or 150-300 (search)>",
+          "hashtags": ["#broad", "#niche", "#niche2"]
+        },
+        "linkedin": {
+          "template": "A",
+          "_template_help": "A = story arc, B = framework (see reference/caption-spec.md). No hashtags; keywords woven in; 800-1500 chars.",
+          "caption": "<hook → short story arc → outward lesson → warm close question>",
+          "link": null
+        },
+        "youtube": {
+          "post_type": "shorts",
+          "title": "<keyword-forward, <100 chars>",
+          "caption": "<first 150-200 chars keyword-loaded → fuller description → links/timestamps>",
+          "hashtags": []
+        }
+      }
+    }
+  ]
+}
