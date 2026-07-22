@@ -6,6 +6,33 @@ This is an **unofficial, third-party** library. It is **not** the official Conte
 
 ---
 
+## Quickstart
+
+**1. Install the skill** — one line. ([`skills`](https://github.com/vercel-labs/skills) clones this repo and links the skill into your Claude Code skills directory.)
+
+```bash
+npx skills add Ghulam-Jaffar/contentstudio-library-skills -s cs-publish -g -a claude-code --yes
+```
+
+**2. Have the floor in place:** [Node.js](https://nodejs.org) + a **ContentStudio API key** (Dashboard → profile picture → *API Key* → *Generate API Key*). That's it — the skill installs the ContentStudio CLI itself on first run, and walks you through optional media tools (ffmpeg/Whisper) only if a job needs them.
+
+**3. Authenticate once:**
+
+```bash
+contentstudio auth:login --api-key cs_your_key
+contentstudio workspaces:list           # find your workspace id
+contentstudio workspaces:use <workspace_id>
+```
+
+**4. Use it** — in Claude Code, describe the job in plain language:
+
+> *"Turn this Google Drive folder into Instagram + TikTok posts and route them to Sarah for approval"*
+> *"Atomize this webinar recording into LinkedIn clips"*
+
+It fetches the media, drafts platform-tailored copy, and drops everything into your ContentStudio approval queue as **drafts** — nothing publishes without your review.
+
+---
+
 ## How it works
 
 Each skill is a task-focused workflow. When you describe what you want ("schedule this reel to IG + TikTok for Friday 9am", "reply to new comments on post X"), Claude Code loads the matching skill and drives the operation end-to-end.
@@ -21,10 +48,7 @@ Each skill is a task-focused workflow. When you describe what you want ("schedul
 
 ## Prerequisites
 
-1. **Node.js** (for the CLI) and the CLI itself:
-   ```bash
-   npm install -g contentstudio-cli
-   ```
+1. **Node.js** — the one prerequisite the skill can't install for itself. The **ContentStudio CLI** it drives is installed automatically on the skill's first run; to do it by hand: `npm install -g contentstudio-cli`.
 2. **A ContentStudio API key** — Dashboard → profile picture → *API Key* → *Generate API Key*.
 3. **Authenticate & pick a workspace** (one time):
    ```bash
@@ -40,14 +64,19 @@ Every skill runs a **preflight check** (CLI present? authenticated? workspace se
 
 ## Installing a skill into Claude Code
 
-Copy the skill folder into your skills directory:
+**Recommended — the [`skills`](https://github.com/vercel-labs/skills) CLI:**
 
 ```bash
-# Project-scoped (this repo / a specific project):
-cp -r .claude/skills/<skill-name>  <your-project>/.claude/skills/
+npx skills add Ghulam-Jaffar/contentstudio-library-skills -s cs-publish -g -a claude-code --yes
+```
+- `-s cs-publish` installs just this skill · `-g` = user-level (available everywhere); drop it for project-level · `--copy` copies files instead of symlinking.
+- Browse first with `--list`; install everything with `-s '*'`.
 
-# User-scoped (available everywhere):
-cp -r .claude/skills/<skill-name>  ~/.claude/skills/
+**Manual (no extra tooling)** — copy the folder in:
+
+```bash
+cp -r .claude/skills/cs-publish  ~/.claude/skills/                 # user-scoped (everywhere)
+cp -r .claude/skills/cs-publish  <your-project>/.claude/skills/    # project-scoped
 ```
 
 Then just describe the task — Claude Code matches it to the skill's `description` triggers.
@@ -79,7 +108,7 @@ These map cleanly to ContentStudio's command surface — good next workflows to 
 The workflow: **you describe a workflow → a new skill gets authored into `.claude/skills/`** following the shared convention.
 
 - Convention & checklist: [`docs/skill-authoring.md`](docs/skill-authoring.md)
-- Starting template: [`_template/SKILL.md`](_template/SKILL.md)
+- Starting template: [`_template/SKILL.template.md`](_template/SKILL.template.md)
 - Command reference: [`docs/cli-reference.md`](docs/cli-reference.md)
 
 ---

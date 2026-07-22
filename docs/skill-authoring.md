@@ -1,6 +1,6 @@
 # Authoring a skill
 
-Every skill in this library follows the same shape so they feel like one product. Copy [`_template/SKILL.md`](../_template/SKILL.md) into `.claude/skills/<skill-name>/SKILL.md` and fill it in.
+Every skill in this library follows the same shape so they feel like one product. Copy [`_template/SKILL.template.md`](../_template/SKILL.template.md) into `.claude/skills/<skill-name>/SKILL.md` and fill it in.
 
 ## Folder layout
 
