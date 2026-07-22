@@ -17,14 +17,24 @@ I turn a Google Drive folder or one long video into a batch of platform-tailored
 
 ## Preflight & setup
 
-**Always, before anything:**
+**Always, before anything — I bootstrap the CLI if it's missing (I ask first, then install):**
 
 ```bash
-command -v contentstudio >/dev/null 2>&1 || {
-  echo '{"ok":false,"error":{"type":"MissingCLI","hint":"npm i -g contentstudio-cli"}}'; exit 1; }
-contentstudio auth:status --json         # not authed → I tell you to run: contentstudio auth:login --api-key cs_...
+# Node/npm is the one floor I can't auto-install. If it's missing, install Node.js
+# (https://nodejs.org) and re-run — without npm there's nothing to install the CLI with.
+command -v npm >/dev/null 2>&1 || { echo "NEEDS: Node.js — install it, then re-run."; exit 1; }
+
+# ContentStudio CLI — the engine I drive. If absent, I OFFER to install it; on your OK I run:
+if ! command -v contentstudio >/dev/null 2>&1; then
+  npm i -g contentstudio-cli \
+    || echo "Global install blocked by permissions → run: sudo npm i -g contentstudio-cli"
+fi
+
+contentstudio auth:status --json         # not authed → I tell you: contentstudio auth:login --api-key cs_...
 contentstudio workspaces:current --json  # I confirm this workspace with you before any mutation
 ```
+
+I never *silently* install — a global package changes your machine, so I ask first (a quick yes), then run it. If your npm global prefix isn't user-writable, I hand you the one-line `sudo` version rather than guessing at your permissions. **Node itself I can't install for you** — that's the only hard prerequisite left.
 
 **Then I work out what *this* job actually needs — and only gate on that.** Media tooling is not always required:
 
