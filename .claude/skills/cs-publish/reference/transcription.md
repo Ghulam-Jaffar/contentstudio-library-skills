@@ -13,7 +13,7 @@ elif [ -n "$OPENAI_API_KEY" ]; then ENGINE=openai
 else ENGINE=none; fi
 ```
 
-If `ENGINE=none`, **stop and tell the user**: lightest local path is `pip install faster-whisper`; otherwise set `ASSEMBLYAI_API_KEY` or `OPENAI_API_KEY` for a cloud transcriber. Do not install anything yourself.
+If `ENGINE=none`, **don't guess — ask the user which they want** (the A/B/C flow in SKILL.md → "Preflight & setup"): **A)** install local, free, no-key `faster-whisper` (`sudo apt-get install -y python3-pip && pip3 install faster-whisper`); **B)** use a cloud key already in the env (`ASSEMBLYAI_API_KEY` / `OPENAI_API_KEY`); or **C)** skip (only viable for image content or a user-supplied transcript — a spoken long video can't be chopped without timestamps). Never install anything yourself; hand over the command and wait.
 
 ## 1. WhisperX — best (word-level timestamps + alignment)
 

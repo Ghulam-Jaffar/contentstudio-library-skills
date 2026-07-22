@@ -15,29 +15,45 @@ allowed-tools: Bash, Read, Write
 
 I turn a Google Drive folder or one long video into a batch of platform-tailored posts, sitting as **drafts in your ContentStudio approval queue**, ready for you to review and schedule. I never publish anything live — I stage drafts, route them to your approvers, and stop.
 
-## Preflight — before anything else
+## Preflight & setup
+
+**Always, before anything:**
 
 ```bash
-# 1) CLI present?
 command -v contentstudio >/dev/null 2>&1 || {
   echo '{"ok":false,"error":{"type":"MissingCLI","hint":"npm i -g contentstudio-cli"}}'; exit 1; }
-# 2) Authenticated?
-contentstudio auth:status --json
-# 3) Which workspace am I about to touch? (I will confirm this with you before any mutation)
-contentstudio workspaces:current --json
+contentstudio auth:status --json         # not authed → I tell you to run: contentstudio auth:login --api-key cs_...
+contentstudio workspaces:current --json  # I confirm this workspace with you before any mutation
 ```
 
-If the input is a **video or audio** asset, I also need media tooling. I check and, if missing, I **stop and tell you the exact fix** — I never `apt`/`pip` install on your machine myself:
+**Then I work out what *this* job actually needs — and only gate on that.** Media tooling is not always required:
 
-```bash
-command -v ffmpeg >/dev/null 2>&1 || echo "NEEDS: ffmpeg  → sudo apt-get install -y ffmpeg"
-command -v whisperx >/dev/null 2>&1 || command -v whisper >/dev/null 2>&1 \
-  || python3 -c "import faster_whisper" 2>/dev/null \
-  || [ -n "$ASSEMBLYAI_API_KEY$OPENAI_API_KEY" ] \
-  || echo "NEEDS: a transcription engine → pip install faster-whisper  (or set ASSEMBLYAI_API_KEY / OPENAI_API_KEY)"
+| Your input | Transcription? | ffmpeg? |
+|---|---|---|
+| Image(s) only | No — I use vision | Only to build a slideshow video |
+| One short video, already vertical, one platform | Optional (sharpens captions) | Only if it needs reframing |
+| A video going to several platforms / aspect ratios | Optional | Yes — to reframe |
+| A **long video to chop into clips** | **Yes** — timestamps drive the cuts | **Yes** — cut + reframe |
+
+So a folder of ready-to-go vertical clips, or an image set, needs neither — I go straight to captions + drafts. Drive/URL/local intake and the entire publish-to-approval half run on just `curl` + the CLI, which are already here.
+
+**If the job needs `ffmpeg` and it's missing** — there's no cloud substitute; it installs once. I hand you the command (it needs your sudo), wait until it's done, and re-check. I never install it myself:
+
+```
+sudo apt-get install -y ffmpeg
 ```
 
-Drive/URL/local intake and the whole publish-to-approval half work with just `curl` + the CLI, which are already here. Media tooling is only required when there's a video/audio to transcribe or reframe.
+**If the job needs transcription and no engine is available, I ask you which you want**, then proceed on your answer:
+
+- **A — Install local Whisper (free, no key, recommended).** Runs on your machine, nothing leaves it:
+  ```
+  sudo apt-get install -y python3-pip && pip3 install faster-whisper   # lightest, CPU-friendly
+  # or, for word-level timing (heavier):  pip3 install whisperx
+  ```
+- **B — Use a cloud key you already have.** No install — I read `ASSEMBLYAI_API_KEY` or `OPENAI_API_KEY` from the environment and use the cloud transcriber.
+- **C — Skip transcription.** Fine for image content, or if you hand me a transcript. I **cannot** chop a spoken long video without timestamps, so for that case A or B is required — I'll say so rather than guess.
+
+I never run `sudo`/`pip` myself (that changes your machine). I give you the exact command, wait, and continue once it's ready.
 
 ## What I do
 
